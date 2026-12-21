@@ -19,26 +19,31 @@
 
 @page{size:A4 landscape;margin:10mm}
 @media print{
- body{background:#fff!important;font-size:11px!important}
- header{padding:12px 18px!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
- header h1{font-size:20px!important}
- main{max-width:none!important;margin:10px 0!important;padding:0!important}
- .stats{grid-template-columns:repeat(4,1fr)!important;gap:7px!important}
- .stat{padding:8px 10px!important;box-shadow:none!important}
- .stat strong{font-size:18px!important}
- .tabs,.toolbar button,.term-selector-row,.term-select,.course-search,.remove,.note,footer{display:none!important}
- .section{display:none!important}
- #planner.section{display:block!important}
- #planner .panel{padding:10px!important;box-shadow:none!important;border:0!important}
- #planner .hint{font-size:10px!important;margin-bottom:7px!important}
- .planner-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
- .term{box-shadow:none!important;padding:9px!important;break-inside:avoid!important}
- .planned-item{padding:5px 0!important;font-size:10px!important}
- .planned-item small{font-size:9px!important}
- .exam-panel{break-inside:avoid!important}
- .exam-table th,.exam-table td{padding:5px!important;font-size:9px!important}
- .exam-chip{font-size:8px!important;padding:3px!important}
- #validation{font-size:9px!important}
+ html,body{width:100%!important;margin:0!important;padding:0!important;background:#fff!important;color:#182235!important}
+ body{font-size:10px!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+ header{padding:12px 16px!important;margin:0 0 10px!important;background:linear-gradient(115deg,#182b55,#315efb)!important;color:#fff!important;break-after:avoid!important}
+ header h1{font-size:19px!important}
+ nav,.tabs,.toolbar button,.term-selector-row,.term-select,.course-search,.remove,.tiny-btn,.actions,footer{display:none!important}
+ main{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+ .stats,.dashboard,.section:not(#planner){display:none!important}
+ #planner{display:block!important;visibility:visible!important;width:100%!important;margin:0!important;padding:0!important}
+ #planner>.panel{display:block!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important}
+ #planner>.panel>h2{font-size:16px!important;margin:8px 0 4px!important}
+ #planner>.panel>.hint{font-size:9px!important;margin:0 0 8px!important;color:#667085!important}
+ #planner .toolbar{display:none!important}
+ #plannerGrid{display:block!important;width:100%!important}
+ #plannerGrid>.term{display:block!important;width:100%!important;margin:0 0 10px!important;padding:10px!important;border:1px solid #dce3ee!important;border-radius:10px!important;box-shadow:none!important;background:#fff!important;break-inside:avoid!important;page-break-inside:avoid!important}
+ #plannerGrid>.term:not(:last-child){break-after:page!important;page-break-after:always!important}
+ #plannerGrid .term-head h3{font-size:15px!important}
+ #plannerGrid .count{font-size:10px!important}
+ #plannerGrid .planned-item{padding:5px 0!important;font-size:10px!important;break-inside:avoid!important}
+ #plannerGrid .planned-item small{font-size:9px!important}
+ #plannerGrid .credit-meter{height:5px!important;margin:6px 0!important}
+ #plannerGrid .exam-panel{margin-top:8px!important;break-inside:avoid!important}
+ #plannerGrid table{width:100%!important;table-layout:fixed!important;border-collapse:collapse!important}
+ #plannerGrid th,#plannerGrid td{padding:4px!important;font-size:8px!important;overflow-wrap:anywhere!important}
+ #plannerGrid .exam-chip{font-size:8px!important;padding:3px!important}
+ #validation{font-size:8px!important;margin-top:5px!important}
 }
 </style></head>
 <body>
