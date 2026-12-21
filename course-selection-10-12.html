@@ -17,9 +17,9 @@
 @media(max-width:850px){.ge-tracker-row{grid-template-columns:1fr}}
 @media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.planner-grid{grid-template-columns:1fr}.board{grid-template-columns:1fr}.major-grid{grid-template-columns:1fr}header h1{font-size:20px}}@media(max-width:420px){.stat strong{font-size:21px}.panel{padding:12px}}
 
-@page{size:A4 landscape;margin:10mm}
+@page{size:A4 portrait;margin:9mm}
 @media print{
-  
+  *{transform:none!important;writing-mode:horizontal-tb!important}
   html,body{width:100%!important;min-width:0!important;margin:0!important;padding:0!important;background:#fff!important;color:#182235!important;overflow:visible!important}
   body{font-size:10px!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
   body>header,body>main>.stats,body>main>nav,body>main>footer{display:none!important}
@@ -74,7 +74,7 @@
 <section id="planner" class="section">
  <div class="panel">
   <h2>Plan your remaining courses</h2><p class="hint">কোর্সের original trimester বাধ্যতামূলক নয়। যেকোনো pending course T10, T11 বা T12-তে নিতে পারবে—শুধু prerequisite Completed থাকতে হবে। Elective-ও যেকোনো semester-এ একাধিক নেওয়া যাবে। সর্বোচ্চ ১৬ credits per trimester.</p>
-  <div class="toolbar"><span class="count">16 credits maximum / trimester</span><button class="ghost" id="exportPdf">Download semester plan PDF</button><button class="secondary" id="clearPlan">Clear planned courses</button></div>
+  <div class="toolbar"><span class="count">16 credits maximum / trimester</span><button class="ghost" id="exportPdf" type="button" onclick="window.print()">Download PDF</button><button class="secondary" id="clearPlan">Clear planned courses</button></div>
   <div class="planner-grid" id="plannerGrid"></div><div id="validation"></div>
  </div>
 </section>
@@ -283,14 +283,14 @@ function renderMajors(){
 }
 
 function exportSemesterPDF(){
- window.print();
+  window.print();
 }
 
 function renderAll(){renderStats();renderBoard();renderPlanner();renderMajors();}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===b.dataset.tab));}));
 ['search','categoryFilter','trimesterFilter'].forEach(k=>document.getElementById(k).addEventListener(k==='search'?'input':'change',renderBoard));
 document.getElementById('resetFilters').addEventListener('click',()=>{document.getElementById('search').value='';document.getElementById('categoryFilter').value='';document.getElementById('trimesterFilter').value='';renderBoard();});
-document.getElementById('exportPdf').addEventListener('click',exportSemesterPDF);
+
 document.getElementById('clearPlan').addEventListener('click',()=>{if(confirm('Clear all planned courses from T10, T11 and T12?')){state.plan={10:[],11:[],12:[]};state.retakePlan={10:[],11:[],12:[]};save();}});
 for(let i=1;i<=12;i++){const o=document.createElement('option');o.value=i;o.textContent='Trimester '+i;document.getElementById('trimesterFilter').appendChild(o);}
 renderAll();
