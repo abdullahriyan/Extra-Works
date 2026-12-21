@@ -16,6 +16,30 @@
 .course-search{width:100%;margin-top:10px}.term-select{min-height:42px;width:100%;margin:7px 0 8px;background:#fbfcff}.exam-panel{margin-top:14px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}.exam-panel-head{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 11px;background:#f8faff;border-bottom:1px solid var(--line)}.exam-panel-head b{font-size:12px}.exam-table-wrap{overflow-x:auto}.exam-table{width:100%;border-collapse:collapse;min-width:340px}.exam-table th,.exam-table td{padding:7px 8px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);font-size:11px;text-align:center;vertical-align:middle}.exam-table th{background:#fbfcfe;color:#667085;font-weight:750}.exam-table td.day-label{font-weight:750;color:#475467;white-space:nowrap;background:#fbfcfe}.exam-cell{min-width:88px}.exam-chip{display:block;padding:5px 6px;border-radius:6px;background:#edf2ff;color:#344db5;margin:2px 0;font-weight:700;font-size:10px}.exam-chip.clash{background:var(--redSoft);color:#b42318}.exam-cell.free{color:#c0c8d3}.exam-cell.occupied{background:#f8faff}.exam-alerts{padding:8px 10px}.exam-alerts .alert{margin:4px 0}.exam-unscheduled{padding:8px 10px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.picker-label{font-size:11px;font-weight:700;color:#64748b;display:block;margin:8px 0 3px}.term-selector-row{display:grid;grid-template-columns:1fr;gap:3px}.term-head .count{white-space:nowrap}.ge-tracker-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:13px}
 @media(max-width:850px){.ge-tracker-row{grid-template-columns:1fr}}
 @media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.planner-grid{grid-template-columns:1fr}.board{grid-template-columns:1fr}.major-grid{grid-template-columns:1fr}header h1{font-size:20px}}@media(max-width:420px){.stat strong{font-size:21px}.panel{padding:12px}}
+
+@page{size:A4 landscape;margin:10mm}
+@media print{
+ body{background:#fff!important;font-size:11px!important}
+ header{padding:12px 18px!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ header h1{font-size:20px!important}
+ main{max-width:none!important;margin:10px 0!important;padding:0!important}
+ .stats{grid-template-columns:repeat(4,1fr)!important;gap:7px!important}
+ .stat{padding:8px 10px!important;box-shadow:none!important}
+ .stat strong{font-size:18px!important}
+ .tabs,.toolbar button,.term-selector-row,.term-select,.course-search,.remove,.note,footer{display:none!important}
+ .section{display:none!important}
+ #planner.section{display:block!important}
+ #planner .panel{padding:10px!important;box-shadow:none!important;border:0!important}
+ #planner .hint{font-size:10px!important;margin-bottom:7px!important}
+ .planner-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+ .term{box-shadow:none!important;padding:9px!important;break-inside:avoid!important}
+ .planned-item{padding:5px 0!important;font-size:10px!important}
+ .planned-item small{font-size:9px!important}
+ .exam-panel{break-inside:avoid!important}
+ .exam-table th,.exam-table td{padding:5px!important;font-size:9px!important}
+ .exam-chip{font-size:8px!important;padding:3px!important}
+ #validation{font-size:9px!important}
+}
 </style></head>
 <body>
 <header><h1>My CSE Degree Journey</h1><p>Spring 2027 • Track progress, plan trimesters & reach 138 credits</p></header>
@@ -251,31 +275,7 @@ function renderMajors(){
 }
 
 function exportSemesterPDF(){
- const esc=v=>String(v??'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
- const termSections=[10,11,12].map(t=>{
-  const chosen=termCodes(t).map(find).filter(Boolean),total=credits(termCodes(t));
-  const dayRows=Array.from({length:7},(_,i)=>{
-   const day=i+1,slots=['T1','T2','T3'].map(slot=>chosen.filter(c=>c[5]===`Day ${day}`&&c[6]===slot));
-   if(!slots.some(a=>a.length))return '';
-   return `<tr><th>Day ${day}</th>${slots.map(a=>`<td>${a.length?a.map(c=>`<b>${esc(c[0])}</b><br>${esc(c[1])}`).join('<hr>'):'—'}</td>`).join('')}</tr>`;
-  }).join('');
-  const unscheduled=chosen.filter(c=>!/^Day\\s*\\d+$/i.test(c[5])||!['T1','T2','T3'].includes(c[6]));
-  const clashes=[];
-  for(let d=1;d<=7;d++)for(const slot of ['T1','T2','T3']){const a=chosen.filter(c=>c[5]===`Day ${d}`&&c[6]===slot);if(a.length>1)clashes.push(`Day ${d} ${slot}: ${a.map(c=>c[0]).join(', ')}`);}
-  const consecutive=[];
-  for(let d=1;d<7;d++)if(chosen.some(c=>c[5]===`Day ${d}`)&&chosen.some(c=>c[5]===`Day ${d+1}`))consecutive.push(`Day ${d} and Day ${d+1}`);
-  return `<section class="term"><div class="term-title"><h2>Trimester ${t}</h2><strong>${total} / 16 credits · ${cumulativeCreditsAfter(t)} / 138 earned after T${t}</strong></div>
-  <h3>Selected courses</h3>${chosen.length?`<table><thead><tr><th>Course</th><th>Credits</th><th>Exam day</th><th>Time slot</th><th>Prerequisite</th></tr></thead><tbody>${chosen.map(c=>`<tr><td><b>${esc(c[0])}</b><br>${esc(c[1])}</td><td>${c[2]}</td><td>${esc(c[5])}</td><td>${esc(c[6])}</td><td>${esc(c[4])}</td></tr>`).join('')}</tbody></table>`:'<p>No courses selected.</p>'}
-  <h3>Exam week overview</h3><table class="week"><thead><tr><th>Day</th><th>T1</th><th>T2</th><th>T3</th></tr></thead><tbody>${dayRows||'<tr><td colspan="4">No published exam slots selected.</td></tr>'}</tbody></table>
-  ${unscheduled.length?`<p class="note"><b>Exam schedule unavailable:</b> ${unscheduled.map(c=>`${esc(c[0])} (${esc(c[5])} / ${esc(c[6])})`).join('; ')}</p>`:''}
-  ${clashes.length?`<p class="warning"><b>Slot conflicts:</b> ${clashes.map(esc).join('; ')}</p>`:'<p class="ok">No same-slot conflicts detected.</p>'}
-  ${consecutive.length?`<p class="warning"><b>Consecutive exam days:</b> ${consecutive.map(esc).join('; ')}</p>`:''}</section>`;
- }).join('');
- const report=`<!doctype html><html><head><meta charset="utf-8"><title>BSc CSE Semester Plan</title><style>
- body{font:12px/1.5 Arial,sans-serif;color:#182235;margin:28px}h1{font-size:22px;margin:0}h2{font-size:17px;margin:0}.sub{color:#667085;margin:4px 0 18px}.term{margin:20px 0 26px;page-break-inside:avoid}.term-title{display:flex;justify-content:space-between;align-items:center;background:#eef2ff;padding:12px;border-radius:8px}.term-title strong{color:#315efb}h3{font-size:13px;margin:14px 0 6px}table{width:100%;border-collapse:collapse;margin:6px 0 12px}th,td{border:1px solid #dce2ea;padding:7px;text-align:left;vertical-align:top}th{background:#f5f7fb}.week td{text-align:center}.note{color:#667085}.warning{color:#b42318;background:#fff0f0;padding:8px}.ok{color:#167347;background:#eaf7ef;padding:8px}.footer{border-top:1px solid #ddd;margin-top:25px;padding-top:10px;color:#667085;font-size:10px}@page{size:A4;margin:14mm}@media print{body{margin:0}}
- </style></head><body><h1>My CSE Degree Journey — Semester Plan</h1><div class="sub">Spring 2027 · Trimester 10, 11 & 12 · Generated from your current planner selections</div>${termSections}<div class="footer">Exam days and slots are based on the course offering entered in this planner. TBA/N/A means no published exam slot was available. Review official department notices before registration.</div><script>window.onload=()=>setTimeout(()=>window.print(),300);<\/script></body></html>`;
- const win=window.open('','_blank');if(!win){alert('Please allow pop-ups for this page to export your PDF.');return;}
- win.document.open();win.document.write(report);win.document.close();
+ window.print();
 }
 
 function renderAll(){renderStats();renderBoard();renderPlanner();renderMajors();}
