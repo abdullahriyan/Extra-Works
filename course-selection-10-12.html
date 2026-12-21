@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My CSE Degree Journey | Spring 2027</title>
+<style>
+:root{--bg:#f5f7fb;--surface:#fff;--ink:#182235;--muted:#718096;--line:#e5eaf1;--blue:#315efb;--blueSoft:#edf2ff;--green:#168653;--greenSoft:#eaf7ef;--red:#d04444;--redSoft:#fff0f0;--amber:#a66b08;--amberSoft:#fff7e6;--shadow:0 5px 18px rgba(20,35,60,.045)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}header{background:linear-gradient(115deg,#182b55,#315efb);color:#fff;padding:25px max(18px,calc((100% - 1280px)/2))}header h1{font-size:24px;margin:0 0 4px}header p{margin:0;color:#dbe7ff}main{max-width:1280px;margin:22px auto;padding:0 16px 45px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat,.panel,.term{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.stat{padding:14px 16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;line-height:1.25;margin-top:4px}.stat .sub{font-size:11px;color:var(--muted);margin-top:3px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}.tab{border:1px solid var(--line);background:#fff;color:#344054;padding:9px 14px;border-radius:9px;font-weight:650;cursor:pointer}.tab.active{background:var(--blue);border-color:var(--blue);color:#fff}.section{display:none}.section.active{display:block}.panel{padding:17px;margin-bottom:14px}h2{font-size:18px;margin:0 0 5px}h3{font-size:15px;margin:0 0 10px}.muted{color:var(--muted)}.hint{font-size:12px;color:var(--muted);margin:5px 0 13px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}input[type=search],select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#fff;color:var(--ink)}input[type=search]{min-width:190px;flex:1}button{font:inherit;border:0;border-radius:8px;padding:9px 12px;background:var(--blue);color:white;font-weight:650;cursor:pointer}button.secondary{background:#edf1f7;color:#344054}button.ghost{background:#fff;border:1px solid var(--line);color:#344054}button.remove{background:#fff0f0;color:#b42318;padding:5px 8px;font-size:11px}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:13px}.kanban{border:1px solid var(--line);border-radius:12px;background:#f9fbfd;overflow:hidden}.kanban-head{padding:12px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#fff}.kanban-head h3{margin:0}.count{font-size:11px;border-radius:20px;padding:3px 8px;background:#eef2f7;color:#526071}.kanban-body{padding:12px;max-height:650px;overflow:auto;min-height:130px}.category{margin-bottom:13px}.category-title{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#65738a;font-weight:750;margin:0 0 7px;padding-bottom:5px;border-bottom:1px solid var(--line)}.course-card{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 10px;margin:6px 0;display:flex;gap:9px;align-items:flex-start}.course-info{flex:1;min-width:0}.course-name{font-weight:650}.course-meta{font-size:11px;color:var(--muted);margin-top:2px}.code{font-family:ui-monospace,monospace;font-size:11px;color:#4b5b72}.status-word{font-size:11px;font-weight:750}.status-word.completed{color:var(--green)}.status-word.incomplete{color:var(--red)}.tiny-btn{font-size:11px;padding:5px 8px;white-space:nowrap}.empty{padding:22px 10px;text-align:center;color:#94a3b8;font-size:12px}
+.planner-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.term{padding:14px}.term-head{display:flex;justify-content:space-between;align-items:center;gap:6px}.term-head h3{margin:0}.credit-meter{height:6px;background:#edf1f6;border-radius:10px;overflow:hidden;margin:9px 0}.credit-meter span{height:100%;display:block;background:var(--blue)}.term-select{width:100%;margin:7px 0}.planned-item{padding:9px 0;border-top:1px solid var(--line);display:flex;gap:8px;align-items:flex-start}.planned-item .info{flex:1}.planned-item small{display:block;color:var(--muted);font-size:11px}.alert{border-radius:8px;padding:9px 11px;margin:7px 0;font-size:12px}.alert.error{background:var(--redSoft);color:#b42318}.alert.warn{background:var(--amberSoft);color:#946200}.alert.ok{background:var(--greenSoft);color:#167347}
+.major-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.major-card{border:1px solid var(--line);border-radius:11px;padding:13px;background:#fff}.major-card h3{margin:0 0 6px}.major-state{font-size:12px;font-weight:750}.major-state.complete{color:var(--green)}.major-state.incomplete{color:var(--red)}.progress{height:6px;background:#edf1f6;border-radius:20px;overflow:hidden;margin:8px 0}.progress span{height:100%;display:block;background:var(--green)}.major-courses{font-size:11px;color:var(--muted)}
+.note{font-size:11px;color:var(--muted);margin-top:14px}footer{font-size:11px;color:var(--muted);margin:16px 2px}
+.course-search{width:100%;margin-top:10px}.term-select{min-height:42px;width:100%;margin:7px 0 8px;background:#fbfcff}.exam-panel{margin-top:14px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}.exam-panel-head{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 11px;background:#f8faff;border-bottom:1px solid var(--line)}.exam-panel-head b{font-size:12px}.exam-table-wrap{overflow-x:auto}.exam-table{width:100%;border-collapse:collapse;min-width:340px}.exam-table th,.exam-table td{padding:7px 8px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);font-size:11px;text-align:center;vertical-align:middle}.exam-table th{background:#fbfcfe;color:#667085;font-weight:750}.exam-table td.day-label{font-weight:750;color:#475467;white-space:nowrap;background:#fbfcfe}.exam-cell{min-width:88px}.exam-chip{display:block;padding:5px 6px;border-radius:6px;background:#edf2ff;color:#344db5;margin:2px 0;font-weight:700;font-size:10px}.exam-chip.clash{background:var(--redSoft);color:#b42318}.exam-cell.free{color:#c0c8d3}.exam-cell.occupied{background:#f8faff}.exam-alerts{padding:8px 10px}.exam-alerts .alert{margin:4px 0}.exam-unscheduled{padding:8px 10px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.picker-label{font-size:11px;font-weight:700;color:#64748b;display:block;margin:8px 0 3px}.term-selector-row{display:grid;grid-template-columns:1fr;gap:3px}.term-head .count{white-space:nowrap}.ge-tracker-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:13px}
+@media(max-width:850px){.ge-tracker-row{grid-template-columns:1fr}}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.planner-grid{grid-template-columns:1fr}.board{grid-template-columns:1fr}.major-grid{grid-template-columns:1fr}header h1{font-size:20px}}@media(max-width:420px){.stat strong{font-size:21px}.panel{padding:12px}}
+</style></head>
+<body>
+<header><h1>My CSE Degree Journey</h1><p>Spring 2027 • Track progress, plan trimesters & reach 138 credits</p></header>
+<main>
+<div class="stats">
+ <div class="stat"><small>Completed credits</small><strong id="completedCredits">0</strong><div class="sub">Earned credits (retakes counted once)</div></div>
+ <div class="stat"><small>Credits remaining</small><strong id="remainingCredits">138</strong><div class="sub">Degree target: 138 credits</div></div>
+ <div class="stat"><small>Electives completed</small><strong id="electiveStat">0 / 5</strong><div class="sub">Elective requirement</div></div>
+ <div class="stat"><small>Planned credits</small><strong id="plannedStat">0</strong><div class="sub">Across Trimesters 10–12</div></div>
+</div>
+<nav class="tabs">
+ <button class="tab active" data-tab="progress">Course progress</button><button class="tab" data-tab="planner">Semester planner</button><button class="tab" data-tab="majors">Electives & majors</button>
+</nav>
+<section id="progress" class="section active">
+ <div class="panel">
+  <h2>Course progress board</h2><p class="hint">Pending থেকে Completed করলে কোর্সটি স্বয়ংক্রিয়ভাবে Completed column-এ চলে যাবে। Core, Elective, General Education এবং Major courses আলাদা category-তে group করা আছে।</p>
+  <div class="toolbar"><input id="search" type="search" placeholder="Search course code or title…"><select id="categoryFilter"><option value="">All categories</option><option value="Core">Core courses</option><option value="Elective">Elective courses</option><option value="General Education">General Education</option><option value="Final Year Project">Final Year Project</option></select><select id="trimesterFilter"><option value="">All trimesters</option></select><button class="ghost" id="resetFilters">Reset filters</button></div>
+  <div class="board">
+   <div class="kanban"><div class="kanban-head"><h3><span class="status-word incomplete">● Incomplete / Pending</span></h3><span class="count" id="pendingCount">0</span></div><div class="kanban-body" id="pendingBoard"></div></div>
+   <div class="kanban"><div class="kanban-head"><h3><span class="status-word completed">● Completed</span></h3><span class="count" id="completedCount">0</span></div><div class="kanban-body" id="completedBoard"></div></div>
+  </div>
+ </div>
+</section>
+<section id="planner" class="section">
+ <div class="panel">
+  <h2>Plan your remaining courses</h2><p class="hint">কোর্সের original trimester বাধ্যতামূলক নয়। যেকোনো pending course T10, T11 বা T12-তে নিতে পারবে—শুধু prerequisite Completed থাকতে হবে। Elective-ও যেকোনো semester-এ একাধিক নেওয়া যাবে। সর্বোচ্চ ১৬ credits per trimester.</p>
+  <div class="toolbar"><span class="count">16 credits maximum / trimester</span><button class="ghost" id="exportPdf">Download semester plan PDF</button><button class="secondary" id="clearPlan">Clear planned courses</button></div>
+  <div class="planner-grid" id="plannerGrid"></div><div id="validation"></div>
+ </div>
+</section>
+<section id="majors" class="section">
+ <div class="panel">
+  <h2>Elective & major completion</h2><p class="hint">Elective count-এ major elective list-এর course অন্তর্ভুক্ত। CSE 4889 Machine Learning-ও elective এবং AI & Data Science major—দুই হিসাবেই গণনা হবে। General Education-এর পাঁচটি option থেকে যেকোনো তিনটি Completed করলে requirement পূরণ হবে। একই course degree credits-এ একবারই যোগ হবে।</p>
+  <div class="ge-tracker-row">
+   <div class="stat"><small>Elective requirement</small><strong id="electiveProgress">0 / 5</strong><div class="progress"><span id="electiveBar" style="width:0%"></span></div><div class="sub">Completed elective courses (Machine Learning included)</div></div>
+   <div class="stat"><small>General Education options</small><strong id="geOptionProgress">0 / 3</strong><div class="progress"><span id="geOptionBar" style="width:0%"></span></div><div class="sub">Completed GE option courses</div></div>
+   <div class="stat"><small>CSE Core courses completed</small><strong id="coreProgress">0 / 0</strong><div class="progress"><span id="coreBar" style="width:0%"></span></div><div class="sub">Completed core-course count</div></div>
+  </div>
+  <div class="major-grid" id="majorGrid" style="margin-top:13px"></div>
+ </div>
+</section>
+<footer>Selections save automatically in this browser. Use the same browser/device to continue. Degree target set to 138 credits as requested. Course details are based on the uploaded Spring 2027 offering.</footer>
+</main>
+<script>
+const courses = [
+['ENG 1011','English I',3,1,'—','Day 1','T1','Core'],['CSE 2213','Discrete Mathematics',3,1,'—','Day 3','T2','Core'],['CSE 1110','Introduction to Computer Systems',1,1,'—','N/A','N/A','Core'],['MATH 1151','Fundamental Calculus',3,1,'—','Day 2','T2','Core'],
+['ENG 1013','English II',3,2,'ENG 1011','Day 1','T2','Core'],['CSE 1111','Structured Programming Language',3,2,'CSE 1110','Day 4','T2','Core'],['CSE 1112','Structured Programming Language Lab',1,2,'CSE 1110','N/A','N/A','Core'],['MATH 2183','Calculus and Linear Algebra',3,2,'MATH 1151','Day 5','T3','Core'],
+['MATH 2201','Coordinate Geometry and Vector',3,3,'MATH 1151','Day 5','T1','Core'],['PHY 2105','Physics',3,3,'—','Day 7','T3','Core'],['PHY 2106','Physics Lab',1,3,'—','N/A','N/A','Core'],['CSE 2215','Data Structure and Algorithms I',3,3,'CSE 1111','Day 4','T2','Core'],['CSE 2216','Data Structure and Algorithms I Lab',1,3,'CSE 1112','N/A','N/A','Core'],
+['MATH 2205','Probability and Statistics',3,4,'MATH 1151','Day 2','T3','Core'],['CSE 1325','Digital Logic Design',3,4,'—','Day 3','T3','Core'],['CSE 1326','Digital Logic Design Lab',1,4,'—','N/A','N/A','Core'],['CSE 1115','Object Oriented Programming',3,4,'CSE 2215','Day 6','T2','Core'],['CSE 1116','Object Oriented Programming Lab',1,4,'CSE 2216','N/A','N/A','Core'],
+['CSE 4165','Web Programming',3,5,'CSE 1115, CSE 1116','Day 7','T1','Core'],['SOC 2101','Society, Technology and Engineering',3,5,'—','Day 1','T3','General Education'],['BDS 1201','History of the Emergence of Bangladesh',2,1,'—','TBA','TBA','General Education'],['CSE 2217','Data Structure and Algorithms II',3,5,'CSE 2215','Day 5','T2','Core'],['CSE 2218','Data Structure and Algorithms II Lab',1,5,'CSE 2216','N/A','N/A','Core'],['EEE 2113','Electrical Circuits',3,5,'—','Day 6','T3','Core'],
+['CSE 3521','Database Management Systems',3,6,'CSE 2215','Day 2','T1','Core'],['CSE 3522','Database Management Systems Lab',1,6,'CSE 2216','N/A','N/A','Core'],['EEE 2123','Electronics',3,6,'EEE 2113','Day 6','T3','Core'],['EEE 2124','Electronics Lab',1,6,'—','N/A','N/A','Core'],['BIO 3105','Biology for Engineers',3,6,'—','Day 3','T3','Core'],
+['CSE 3313','Computer Architecture',3,7,'CSE 1325','Day 1','T3','Core'],['CSE 2118','Advanced Object Oriented',1,7,'CSE 1116','N/A','N/A','Core'],['CSE 3811','Artificial Intelligence',3,7,'MATH 2205, CSE 2217','Day 3','T1','Core'],['CSE 3812','Artificial Intelligence Lab',1,7,'MATH 2205, CSE 2218','N/A','N/A','Core'],['CSE 3411','System Analysis and Design',3,7,'CSE 3521','Day 5','T1','Core'],['CSE 3412','System Analysis and Design Lab',1,7,'CSE 3522','N/A','N/A','Core'],
+['CSE 4325','Microprocessors and Microcontrollers',3,8,'CSE 3313','Day 2','T2','Core'],['CSE 4326','Microprocessors and Microcontrollers Lab',1,8,'EEE 2124','N/A','N/A','Core'],['CSE 3421','Software Engineering',3,8,'CSE 3411','Day 5','T3','Core'],['CSE 3422','Software Engineering Lab',1,8,'CSE 3412','N/A','N/A','Core'],['CSE 4889','Machine Learning',3,8,'CSE 3811, CSE 3812','Day 1','T3','Elective'],
+['CSE 2233','Theory of Computation',3,9,'—','Day 7','T2','Core'],['PMG 4101','Project Management',3,9,'CSE 3411','Day 3','T2','General Education'],['CSE 3711','Computer Networks',3,9,'CSE 2217','Day 4','T3','Core'],['CSE 3712','Computer Networks Lab',1,9,'—','N/A','N/A','Core'],
+['CSE 4531','Computer Security',3,10,'CSE 3711, CSE 4509','Day 6','T3','Core'],['CSE 4000 A','Final Year Design Project - I',2,10,'Minimum 85 credits','—','—','Final Year Project'],['CSE 4509','Operating Systems',3,10,'—','Day 1','T1','Core'],['CSE 4510','Operating Systems Laboratory',1,10,'—','N/A','N/A','Core'],
+['CSE 4000 B','Final Year Design Project - II',2,11,'CSE 4000 A','N/A','N/A','Final Year Project'],['EEE 4261','Green Computing',3,11,'—','Day 5','T1','Core'],['CSE 4000 C','Final Year Design Project - III',2,12,'CSE 4000 A, CSE 4000 B','—','—','Final Year Project'],
+['CSE 4125','Ethical Hacking and Network Defense',3,10,'CSE 4531','Day 1','T3','Elective'],['CSE 4121','Security Monitoring',3,10,'CSE 4531','Day 2','T1','Elective'],['CSE 4777','Network Security',3,10,'CSE 4531','Day 3','T3','Elective'],
+['CSE 4587','Cloud Computing',3,10,'CSE 4509, CSE 3711','Day 5','T3','Elective'],['CSE 4451','Human Computer Interaction',3,10,'Minimum 70 completed credits','Day 3','T1','Elective'],['CSE 4435','Software Architecture',3,10,'—','Day 4','T2','Elective'],['CSE 4181','Mobile Application Development',3,10,'CSE 4165','Day 6','T3','Elective'],['CSE 4495','Software Testing and Quality',3,10,'CSE 3421','Day 7','T3','Elective'],
+['CSE 4327','VLSI Design',3,10,'CSE 4327','Day 4','T1','Elective'],['CSE 4379','Real-time Embedded Systems',3,10,'CSE 4325','Day 2','T1','Elective'],['CSE 4337','Robotics',3,10,'CSE 4325','Day 5','T3','Elective'],['CSE 4813','Deep Learning',3,10,'CSE 4889','Day 1','T3','Elective'],['CSE 4815','Generative AI',3,10,'CSE 4889','Day 7','T2','Elective'],
+['CSE 4817','Big Data Analytics',3,10,'CSE 4889','Day 5','T3','Elective'],['CSE 4883','Digital Image Processing',3,10,'CSE 4889','Day 4','T1','Elective'],['CSE 4811','Natural Language Processing',3,10,'CSE 4889','Day 4','T1','Elective'],['CSE 4133','Business Intelligence',3,10,'CSE 3411','Day 6','T3','Elective'],['CSE 4949','IT Audit: Concepts and Practice',3,10,'CSE 3421','Day 3','T3','Elective'],
+['GED 1005','Engineering',3,9,'—','Day 1','T1','General Education'],['ECO 4101','Economics',3,9,'—','Day 6','T1','General Education'],['IPE 3401','Industrial and Operational',3,9,'—','Day 1','T1','General Education'],['ACT 2111','Financial and Managerial Accounting',3,9,'—','Day 2','T3','General Education'],['TEC 2499','Technology Entrepreneurship',3,9,'—','Day 3','T2','General Education']
+];
+const majorGroups={
+ 'Network & Cyber Security':['CSE 4125','CSE 4121','CSE 4777'],
+ 'Software Engineering':['CSE 4587','CSE 4451','CSE 4435','CSE 4181','CSE 4495'],
+ 'Embedded Systems, Robotics & AI / Hardware':['CSE 4327','CSE 4379','CSE 4337','CSE 4813','CSE 4815'],
+ 'AI & Data Science':['CSE 4889','CSE 4817','CSE 4883','CSE 4811','CSE 4813','CSE 4815'],
+ 'Business System Engineering':['CSE 4817','CSE 4133','CSE 4949']
+};
+const electiveCodes=new Set([...Object.values(majorGroups).flat(),'CSE 4889']);
+const geCompulsoryCodes=new Set(['BDS 1201','SOC 2101','PMG 4101']);
+const geOptionCodes=new Set(['GED 1005','ECO 4101','IPE 3401','ACT 2111','TEC 2499']);
+const STORE='bscse_degree_planner_v3';
+let state={completed:[],plan:{10:[],11:[],12:[]},retakePlan:{10:[],11:[],12:[]}};
+try{
+ const current=localStorage.getItem(STORE);
+ if(current){state={...state,...JSON.parse(current)};}
+ else{
+  // Migrate course progress and planned courses from the previous released planner.
+  const previous=JSON.parse(localStorage.getItem('bscse_degree_planner_v2')||'null');
+  if(previous){state.completed=previous.completed||[];state.plan=previous.plan||state.plan;}
+  else{const old=JSON.parse(localStorage.getItem('bscse_spring27_planner_v1')||'null');if(old){state.completed=old.done||[];state.plan=old.plan||state.plan;}}
+ }
+}catch(e){}
+state.plan=state.plan||{10:[],11:[],12:[]};
+state.retakePlan=state.retakePlan||{10:[],11:[],12:[]};
+const obsoleteGEPlaceholders=new Set(['GED OPT1','GED OPT2','GED OPT3']);
+[10,11,12].forEach(t=>{state.retakePlan[t]=(state.retakePlan[t]||[]).filter(code=>!obsoleteGEPlaceholders.has(code));});
+state.completed=(state.completed||[]).filter(code=>!obsoleteGEPlaceholders.has(code));
+[10,11,12].forEach(t=>{state.plan[t]=(state.plan[t]||[]).filter(code=>!obsoleteGEPlaceholders.has(code));});
+const find=code=>courses.find(c=>c[0]===code),done=code=>state.completed.includes(code);
+const credits=arr=>arr.reduce((sum,code)=>sum+(find(code)?.[2]||0),0);
+const doneCredits=()=>credits([...new Set(state.completed)]);
+const planCodes=()=>[10,11,12].flatMap(t=>[...(state.plan[t]||[]),...(state.retakePlan[t]||[])]);
+const termCodes=t=>[...(state.plan[t]||[]),...(state.retakePlan[t]||[])];
+const cumulativeCreditsAfter=t=>doneCredits()+[10,11,12].filter(x=>x<=t).reduce((sum,x)=>sum+credits(state.plan[x]||[]),0);
+const category=c=>electiveCodes.has(c[0])?'Elective':(geCompulsoryCodes.has(c[0])||geOptionCodes.has(c[0])?'General Education':c[7]);
+function save(){localStorage.setItem(STORE,JSON.stringify(state));renderAll();}
+function prerequisiteMissing(c,targetTerm=null){
+ const p=c[4];if(!p||p==='—'||p==='-')return '';
+ if(p.startsWith('Minimum')){const n=Number((p.match(/\d+/)||[])[0]||0);return doneCredits()<n?`Requires ${n} completed credits; currently ${doneCredits()}.`:'';}
+ const earlierPlanned=new Set(targetTerm===null?[]:[10,11,12].filter(t=>t<Number(targetTerm)).flatMap(t=>state.plan[t]||[]));
+ return p.split(',').map(x=>x.trim()).filter(x=>x&&!done(x)&&!earlierPlanned.has(x)).join(', ');
+}
+function renderStats(){
+ const dc=doneCredits(),pc=credits(planCodes());
+ document.getElementById('completedCredits').textContent=dc;
+ document.getElementById('remainingCredits').textContent=Math.max(0,138-dc);
+ document.getElementById('electiveStat').textContent=`${[...electiveCodes].filter(k=>done(k)||planCodes().includes(k)).length} / 5`;
+ document.getElementById('plannedStat').textContent=pc;
+}
+function filteredCourses(){
+ const q=document.getElementById('search').value.toLowerCase(),cat=document.getElementById('categoryFilter').value,tr=document.getElementById('trimesterFilter').value;
+ return courses.filter(c=>(!q||(c[0]+' '+c[1]).toLowerCase().includes(q))&&(!cat||category(c)===cat)&&(!tr||String(c[3])===tr));
+}
+function groupLabel(c){
+ const k=c[0];
+ if(geCompulsoryCodes.has(k))return 'General Education — Compulsory';
+ if(geOptionCodes.has(k))return 'General Education — Choose Any 3';
+ // Shared courses are grouped under AI & Data Science in the progress board.
+ const preferred={'CSE 4889':'AI & Data Science','CSE 4813':'AI & Data Science','CSE 4815':'AI & Data Science','CSE 4817':'AI & Data Science'};
+ if(preferred[k])return preferred[k];
+ for(const [name,codes] of Object.entries(majorGroups))if(codes.includes(k))return name;
+ if(category(c)==='Elective')return 'Other Electives';
+ return category(c);
+}
+function renderBoard(){
+ const list=filteredCourses(),pending=list.filter(c=>!done(c[0])),completed=list.filter(c=>done(c[0]));
+ function makeGroups(items,isDone){const groups={};items.forEach(c=>{const label=groupLabel(c);(groups[label]??=[]).push(c);});
+ const priority=['Core','Final Year Project','FIDP','General Education — Compulsory','General Education — Choose Any 3','AI & Data Science','Network & Cyber Security','Software Engineering','Embedded Systems, Robotics & AI / Hardware','Business System Engineering','Other Electives','Electives & Major Courses','Miscellaneous'];return Object.entries(groups).sort(([a],[b])=>{const ia=priority.indexOf(a),ib=priority.indexOf(b);return (ia<0?999:ia)-(ib<0?999:ib)||a.localeCompare(b);}).map(([name,arr])=>`<div class="category"><div class="category-title">${name}</div>${arr.map(c=>`<div class="course-card"><div class="course-info"><div class="course-name">${c[1]}</div><div class="code">${c[0]}</div><div class="course-meta">${c[2]} credits • Trimester ${c[3]} • ${category(c)}</div><div class="course-meta">${c[4]==='—'?'No prerequisite':`Prerequisite: ${c[4]}`}</div></div><div><div class="status-word ${isDone?'completed':'incomplete'}">${isDone?'Completed':'Incomplete'}</div><button class="tiny-btn ${isDone?'secondary':''}" data-toggle="${c[0]}" data-value="${isDone?'pending':'completed'}">${isDone?'Undo':'Mark done'}</button></div></div>`).join('')}</div>`).join('')||'<div class="empty">No courses in this column for the selected filters.</div>';}
+ document.getElementById('pendingBoard').innerHTML=makeGroups(pending,false);
+ document.getElementById('completedBoard').innerHTML=makeGroups(completed,true);
+ document.getElementById('pendingCount').textContent=pending.length;
+ document.getElementById('completedCount').textContent=completed.length;
+ document.querySelectorAll('[data-toggle]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.toggle;if(b.dataset.value==='completed')state.completed=[...new Set([...state.completed,k])];else state.completed=state.completed.filter(x=>x!==k);save();}));
+}
+function getTermOptions(t){
+ const taken=new Set(planCodes()),available=courses.filter(c=>!done(c[0])&&!taken.has(c[0])),groups={};
+ const majorForCourse={
+  'CSE 4889':'AI & Data Science',
+  'CSE 4813':'AI & Data Science',
+  'CSE 4815':'AI & Data Science',
+  'CSE 4817':'AI & Data Science'
+ };
+ function optionGroup(c){
+  if(geCompulsoryCodes.has(c[0]))return 'General Education — Compulsory';
+  if(geOptionCodes.has(c[0]))return 'General Education — Choose Any 3';
+  if(c[7]==='Core')return 'CSE Core Courses';
+  if(c[7]==='FIDP'||c[0].startsWith('CSE 4000'))return 'FIDP Courses';
+  if(majorForCourse[c[0]])return majorForCourse[c[0]];
+  for(const [name,codes] of Object.entries(majorGroups)){
+   if(codes.includes(c[0]))return name;
+  }
+  if(electiveCodes.has(c[0]))return 'Other Elective Courses';
+  return c[7];
+ }
+ available.forEach(c=>{const group=optionGroup(c);(groups[group]??=[]).push(c);});
+ const groupOrder=['CSE Core Courses','FIDP Courses','General Education — Compulsory','General Education — Choose Any 3','AI & Data Science','Network & Cyber Security','Software Engineering','Embedded Systems, Robotics & AI / Hardware','Business System Engineering','Other Elective Courses'];
+ const normal=Object.entries(groups).sort(([a],[b])=>{
+  const ia=groupOrder.indexOf(a),ib=groupOrder.indexOf(b);
+  return (ia<0?999:ia)-(ib<0?999:ib)||a.localeCompare(b);
+ }).map(([group,items])=>`<optgroup label="${group}">${items.map(c=>{const missing=prerequisiteMissing(c,t),over=credits(termCodes(t))+c[2]>16,disabled=!!missing||over,suffix=missing?` — prerequisite pending: ${missing}`:over?' — exceeds 16-credit limit':'';return `<option value="${c[0]}" data-search="${(c[0]+' '+c[1]+' '+group).toLowerCase()}" ${disabled?'disabled':''}>${c[0]} · ${c[1]} (${c[2]} cr)${suffix}</option>`;}).join('')}</optgroup>`).join('');
+ const retakes=courses.filter(c=>done(c[0])&&!taken.has(c[0]));
+ const retakeHTML=retakes.length?`<optgroup label="Retake Courses — Previously Completed">${retakes.map(c=>`<option value="RETAKE::${c[0]}" data-search="${('retake '+c[0]+' '+c[1]).toLowerCase()}">↻ ${c[0]} · ${c[1]} (${c[2]} cr) — Retake</option>`).join('')}</optgroup>`:'';
+ return normal+retakeHTML;
+}
+function timetableHTML(t,selected){
+ const slots=['T1','T2','T3'],byDay={},unscheduled=[];
+ selected.forEach(code=>{
+  const c=find(code);if(!c)return;
+  const dm=String(c[5]).match(/^Day\s*(\d+)$/i),slot=c[6];
+  if(dm&&slots.includes(slot)){const day=Number(dm[1]);byDay[day]??={T1:[],T2:[],T3:[]};byDay[day][slot].push(c);}
+  else if(c[5]==='N/A'||c[6]==='N/A')unscheduled.push({c,reason:'No exam slot (N/A)'});
+  else unscheduled.push({c,reason:'Exam day/slot not listed in the Spring 2027 offering'});
+ });
+ const occupiedDays=Object.keys(byDay).map(Number).sort((a,b)=>a-b),alerts=[];
+ for(const day of occupiedDays){
+  const row=byDay[day];
+  slots.forEach(slot=>{if(row[slot].length>1)alerts.push(`<div class="alert error">Slot conflict: Day ${day} · ${slot} has ${row[slot].map(c=>c[0]).join(', ')}.</div>`);});
+  if(row.T1.length&&row.T2.length)alerts.push(`<div class="alert warn">Back-to-back exams: Day ${day}, T1 → T2.</div>`);
+  if(row.T2.length&&row.T3.length)alerts.push(`<div class="alert warn">Back-to-back exams: Day ${day}, T2 → T3.</div>`);
+ }
+ for(let d=1;d<7;d++)if(byDay[d]&&byDay[d+1])alerts.push(`<div class="alert warn">Consecutive exam days: Day ${d} → Day ${d+1}.</div>`);
+ const rows=Array.from({length:7},(_,i)=>{const d=i+1,row=byDay[d]||{T1:[],T2:[],T3:[]};return `<tr><td class="day-label">Day ${d}</td>${slots.map(slot=>{const items=row[slot]||[];return `<td class="exam-cell ${items.length?'occupied':''}">${items.length?items.map(c=>`<span class="exam-chip ${items.length>1?'clash':''}" title="${c[1]}">${c[0]}</span>`).join(''):'<span class="free">—</span>'}</td>`;}).join('')}</tr>`;}).join('');
+ return `<div class="exam-panel"><div class="exam-panel-head"><b>Exam week · Trimester ${t}</b><span class="count">${occupiedDays.length} exam day${occupiedDays.length===1?'':'s'}</span></div><div class="exam-table-wrap"><table class="exam-table"><thead><tr><th>Day</th><th>T1</th><th>T2</th><th>T3</th></tr></thead><tbody>${rows}</tbody></table></div>${alerts.length?`<div class="exam-alerts">${alerts.join('')}</div>`:'<div class="exam-alerts"><div class="alert ok">No same-slot or consecutive-day exam alerts for this trimester.</div></div>'}${unscheduled.length?`<div class="exam-unscheduled"><b>Schedule not available:</b> ${unscheduled.map(x=>`${x.c[0]} (${x.reason})`).join(' · ')}</div>`:''}</div>`;
+}
+function renderPlanner(){
+ document.getElementById('plannerGrid').innerHTML=[10,11,12].map(t=>{
+  const selected=termCodes(t),cr=credits(selected);
+  const options=getTermOptions(t);
+  const planned=selected.map(k=>{const c=find(k);if(!c)return '';const exam=(/^Day\s*\d+$/i.test(c[5])&&['T1','T2','T3'].includes(c[6]))?`${c[5]} · ${c[6]}`:(c[5]==='N/A'?'No exam slot (N/A)':'Exam schedule TBA');const isRetake=(state.retakePlan[t]||[]).includes(k);return `<div class="planned-item"><div class="info"><b>${c[0]}</b> — ${c[1]}${isRetake?' <span class="count">RETAKE</span>':''}<small>${c[2]} credits · ${exam}</small></div><button class="remove" data-remove="${k}" data-term="${t}" data-retake="${isRetake?'1':'0'}">Remove</button></div>`;}).join('');
+  const after=cumulativeCreditsAfter(t);return `<div class="term"><div class="term-head"><h3>Trimester ${t}</h3><span class="count">${cr} / 16 credits</span></div><div class="muted" style="font-size:12px;margin-top:6px">After Trimester ${t}: <b style="color:var(--blue)">${after} / 138 credits</b> earned</div><div class="credit-meter"><span style="width:${Math.min(100,cr/16*100)}%"></span></div><div class="muted" style="font-size:11px">${16-cr} credits available</div><div class="term-selector-row"><label class="picker-label" for="searchCourse${t}">Search course</label><input id="searchCourse${t}" class="course-search" data-course-search="${t}" type="search" placeholder="Code or course title…"><label class="picker-label" for="selectCourse${t}">Select a pending course</label><select id="selectCourse${t}" class="term-select" data-add="${t}"><option value="">Choose a course to add…</option>${options}</select></div>${planned||'<div class="empty">No courses selected yet.</div>'}${timetableHTML(t,selected)}</div>`;
+ }).join('');
+ document.querySelectorAll('[data-course-search]').forEach(input=>input.addEventListener('input',()=>{
+  const select=document.getElementById('selectCourse'+input.dataset.courseSearch),t=input.dataset.courseSearch,q=input.value.toLowerCase().trim(),all=getTermOptions(t);
+  if(!q){select.innerHTML='<option value="">Choose a course to add…</option>'+all;return;}
+  const scratch=document.createElement('select');scratch.innerHTML=all;
+  const groups=[...scratch.querySelectorAll('optgroup')].map(g=>{const matches=[...g.querySelectorAll('option')].filter(o=>(o.dataset.search||o.textContent.toLowerCase()).includes(q));return matches.length?`<optgroup label="${g.label}">${matches.map(o=>o.outerHTML).join('')}</optgroup>`:'';}).join('');
+  select.innerHTML='<option value="">'+(groups?'Matching courses…':'No matching courses found')+'</option>'+groups;
+ }));
+ document.querySelectorAll('[data-add]').forEach(el=>el.addEventListener('change',()=>{
+  const t=el.dataset.add,raw=el.value;if(!raw)return;
+  const isRetake=raw.startsWith('RETAKE::'),k=isRetake?raw.slice(8):raw,c=find(k);if(!c)return;
+  if(!isRetake){const missing=prerequisiteMissing(c,t);if(missing){alert('Prerequisite not completed before this trimester: '+missing);el.value='';return;}}
+  if(planCodes().includes(k)){alert('This course is already planned in another trimester.');el.value='';return;}
+  const next=credits(termCodes(t))+c[2];if(next>16){alert(`Credit limit exceeded: this trimester would become ${next} credits. Retake credits are included in the limit.`);el.value='';return;}
+  if(isRetake)state.retakePlan[t].push(k);else state.plan[t].push(k);save();
+ }));
+ document.querySelectorAll('[data-remove]').forEach(el=>el.addEventListener('click',()=>{const t=el.dataset.term,k=el.dataset.remove;if(el.dataset.retake==='1')state.retakePlan[t]=state.retakePlan[t].filter(x=>x!==k);else state.plan[t]=state.plan[t].filter(x=>x!==k);save();}));
+ renderValidation();
+}
+function renderValidation(){
+ let alerts=[];
+ [10,11,12].forEach(t=>(state.plan[t]||[]).forEach(k=>{const c=find(k);if(!c)return;const miss=prerequisiteMissing(c,t);if(miss)alerts.push(`<div class="alert error">T${t} — ${k}: prerequisite must be completed already or planned in an earlier trimester (${miss}). Move the prerequisite to an earlier trimester or mark it Completed.</div>`);}));
+ [10,11,12].forEach(t=>{const cr=credits(termCodes(t));if(cr>16)alerts.push(`<div class="alert error">Trimester ${t} exceeds 16 credits (${cr}).</div>`);});
+ document.getElementById('validation').innerHTML=alerts.length?'<h3 style="margin-top:15px">Planner alerts</h3>'+alerts.join(''):'<div class="alert ok">Prerequisites and credit limits are valid. Exam-day occupancy and consecutive exams are shown separately under each trimester.</div>';
+}
+function renderMajors(){
+ const electiveDone=[...electiveCodes].filter(k=>done(k)||planCodes().includes(k)).length;
+ document.getElementById('electiveProgress').textContent=`${electiveDone} / 5`;
+ document.getElementById('electiveBar').style.width=Math.min(100,electiveDone/5*100)+'%';
+ const geDone=[...geOptionCodes].filter(done).length;
+ document.getElementById('geOptionProgress').textContent=`${geDone} / 3`;
+ document.getElementById('geOptionBar').style.width=Math.min(100,geDone/3*100)+'%';
+ const coreCourses=courses.filter(c=>c[7]==='Core');
+ const coreDone=coreCourses.filter(c=>done(c[0])).length;
+ document.getElementById('coreProgress').textContent=`${coreDone} / ${coreCourses.length}`;
+ document.getElementById('coreBar').style.width=(coreCourses.length?Math.min(100,coreDone/coreCourses.length*100):0)+'%';
+ document.getElementById('majorGrid').innerHTML=Object.entries(majorGroups).map(([name,codes])=>{
+  const unique=[...new Set(codes)],n=unique.filter(done).length,complete=n>=3;
+  return `<div class="major-card"><h3>${name}</h3><div class="major-state ${complete?'complete':'incomplete'}">${complete?'✓ Requirement completed':'In progress'} · Completed courses: ${n} / 3</div><div class="progress"><span style="width:${Math.min(100,n/3*100)}%"></span></div><div class="major-courses">${unique.map(k=>`${k}${done(k)?' ✓':''}`).join(' · ')}</div></div>`;
+ }).join('');
+}
+
+function exportSemesterPDF(){
+ const esc=v=>String(v??'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+ const termSections=[10,11,12].map(t=>{
+  const chosen=termCodes(t).map(find).filter(Boolean),total=credits(termCodes(t));
+  const dayRows=Array.from({length:7},(_,i)=>{
+   const day=i+1,slots=['T1','T2','T3'].map(slot=>chosen.filter(c=>c[5]===`Day ${day}`&&c[6]===slot));
+   if(!slots.some(a=>a.length))return '';
+   return `<tr><th>Day ${day}</th>${slots.map(a=>`<td>${a.length?a.map(c=>`<b>${esc(c[0])}</b><br>${esc(c[1])}`).join('<hr>'):'—'}</td>`).join('')}</tr>`;
+  }).join('');
+  const unscheduled=chosen.filter(c=>!/^Day\\s*\\d+$/i.test(c[5])||!['T1','T2','T3'].includes(c[6]));
+  const clashes=[];
+  for(let d=1;d<=7;d++)for(const slot of ['T1','T2','T3']){const a=chosen.filter(c=>c[5]===`Day ${d}`&&c[6]===slot);if(a.length>1)clashes.push(`Day ${d} ${slot}: ${a.map(c=>c[0]).join(', ')}`);}
+  const consecutive=[];
+  for(let d=1;d<7;d++)if(chosen.some(c=>c[5]===`Day ${d}`)&&chosen.some(c=>c[5]===`Day ${d+1}`))consecutive.push(`Day ${d} and Day ${d+1}`);
+  return `<section class="term"><div class="term-title"><h2>Trimester ${t}</h2><strong>${total} / 16 credits · ${cumulativeCreditsAfter(t)} / 138 earned after T${t}</strong></div>
+  <h3>Selected courses</h3>${chosen.length?`<table><thead><tr><th>Course</th><th>Credits</th><th>Exam day</th><th>Time slot</th><th>Prerequisite</th></tr></thead><tbody>${chosen.map(c=>`<tr><td><b>${esc(c[0])}</b><br>${esc(c[1])}</td><td>${c[2]}</td><td>${esc(c[5])}</td><td>${esc(c[6])}</td><td>${esc(c[4])}</td></tr>`).join('')}</tbody></table>`:'<p>No courses selected.</p>'}
+  <h3>Exam week overview</h3><table class="week"><thead><tr><th>Day</th><th>T1</th><th>T2</th><th>T3</th></tr></thead><tbody>${dayRows||'<tr><td colspan="4">No published exam slots selected.</td></tr>'}</tbody></table>
+  ${unscheduled.length?`<p class="note"><b>Exam schedule unavailable:</b> ${unscheduled.map(c=>`${esc(c[0])} (${esc(c[5])} / ${esc(c[6])})`).join('; ')}</p>`:''}
+  ${clashes.length?`<p class="warning"><b>Slot conflicts:</b> ${clashes.map(esc).join('; ')}</p>`:'<p class="ok">No same-slot conflicts detected.</p>'}
+  ${consecutive.length?`<p class="warning"><b>Consecutive exam days:</b> ${consecutive.map(esc).join('; ')}</p>`:''}</section>`;
+ }).join('');
+ const report=`<!doctype html><html><head><meta charset="utf-8"><title>BSc CSE Semester Plan</title><style>
+ body{font:12px/1.5 Arial,sans-serif;color:#182235;margin:28px}h1{font-size:22px;margin:0}h2{font-size:17px;margin:0}.sub{color:#667085;margin:4px 0 18px}.term{margin:20px 0 26px;page-break-inside:avoid}.term-title{display:flex;justify-content:space-between;align-items:center;background:#eef2ff;padding:12px;border-radius:8px}.term-title strong{color:#315efb}h3{font-size:13px;margin:14px 0 6px}table{width:100%;border-collapse:collapse;margin:6px 0 12px}th,td{border:1px solid #dce2ea;padding:7px;text-align:left;vertical-align:top}th{background:#f5f7fb}.week td{text-align:center}.note{color:#667085}.warning{color:#b42318;background:#fff0f0;padding:8px}.ok{color:#167347;background:#eaf7ef;padding:8px}.footer{border-top:1px solid #ddd;margin-top:25px;padding-top:10px;color:#667085;font-size:10px}@page{size:A4;margin:14mm}@media print{body{margin:0}}
+ </style></head><body><h1>My CSE Degree Journey — Semester Plan</h1><div class="sub">Spring 2027 · Trimester 10, 11 & 12 · Generated from your current planner selections</div>${termSections}<div class="footer">Exam days and slots are based on the course offering entered in this planner. TBA/N/A means no published exam slot was available. Review official department notices before registration.</div><script>window.onload=()=>setTimeout(()=>window.print(),300);<\/script></body></html>`;
+ const win=window.open('','_blank');if(!win){alert('Please allow pop-ups for this page to export your PDF.');return;}
+ win.document.open();win.document.write(report);win.document.close();
+}
+
+function renderAll(){renderStats();renderBoard();renderPlanner();renderMajors();}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===b.dataset.tab));}));
+['search','categoryFilter','trimesterFilter'].forEach(k=>document.getElementById(k).addEventListener(k==='search'?'input':'change',renderBoard));
+document.getElementById('resetFilters').addEventListener('click',()=>{document.getElementById('search').value='';document.getElementById('categoryFilter').value='';document.getElementById('trimesterFilter').value='';renderBoard();});
+document.getElementById('exportPdf').addEventListener('click',exportSemesterPDF);
+document.getElementById('clearPlan').addEventListener('click',()=>{if(confirm('Clear all planned courses from T10, T11 and T12?')){state.plan={10:[],11:[],12:[]};state.retakePlan={10:[],11:[],12:[]};save();}});
+for(let i=1;i<=12;i++){const o=document.createElement('option');o.value=i;o.textContent='Trimester '+i;document.getElementById('trimesterFilter').appendChild(o);}
+renderAll();
+</script></body></html>
